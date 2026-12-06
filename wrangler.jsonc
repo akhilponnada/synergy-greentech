@@ -1,0 +1,57 @@
+{
+ "$schema": "node_modules/wrangler/config-schema.json",
+ "name": "synergy-greentech",
+ "main": "cloudflare/worker.js",
+ "compatibility_date": "2026-12-01",
+ "compatibility_flags": [
+  "nodejs_compat"
+ ],
+ "assets": {
+  "directory": "./dist",
+  "binding": "ASSETS",
+  "html_handling": "auto-trailing-slash",
+  "not_found_handling": "single-page-application",
+  "run_worker_first": true
+ },
+ "vars": {
+  "REDIRECTS": {
+   "synergygreentech.in": [
+    "www.synergygreentech.in",
+    308
+   ]
+  }
+ },
+ "observability": {
+  "enabled": true
+ },
+ "workers_dev": true,
+ "preview_urls": false,
+ "ratelimits": [
+  {
+   "name": "LIMIT_FORM",
+   "namespace_id": "638005",
+   "simple": {
+    "limit": 5,
+    "period": 60
+   }
+  }
+ ],
+ "send_email": [
+  {
+   "name": "EMAIL",
+   "allowed_destination_addresses": [
+    "info@synergygreentech.in"
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "pattern": "synergygreentech.in",
+   "custom_domain": true
+  },
+  {
+   "pattern": "www.synergygreentech.in",
+   "custom_domain": true
+  }
+ ]
+}
